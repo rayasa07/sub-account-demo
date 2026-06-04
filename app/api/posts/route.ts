@@ -2,6 +2,7 @@ import { Configuration, NeynarAPIClient } from "@neynar/nodejs-sdk";
 import { CastWithInteractions } from "@neynar/nodejs-sdk/build/api";
 import { NextResponse } from "next/server";
 import { DEFAULT_POSTS } from "../constants";
+import { getConfiguredEnv } from "../../utils/env";
 
 const castToPost = (cast: CastWithInteractions) => {
     return {
@@ -16,7 +17,7 @@ const castToPost = (cast: CastWithInteractions) => {
 }
 
 export async function GET() {
-  const neynarApiKey = process.env.NEXT_NEYNAR_API_KEY;
+  const neynarApiKey = getConfiguredEnv(process.env.NEXT_NEYNAR_API_KEY);
 
   if (!neynarApiKey) {
     console.warn('No Neynar API key found, using default posts');

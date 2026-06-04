@@ -15,9 +15,12 @@ This is a demo of using Coinbase Smart Wallets with Sub Accounts. View the live 
     
 ## Setup
 
-1. (optional) This demo uses Neynar to fetch live farcaster posts. To run it with live data you'll need a Neynar API key which you can get [here](https://neynar.com/). After signing up, you'll need to create an API key and set the Neynar environment variable in the `.env` file.
-2. (optional) This demo also supports using different signer implementations to power the Sub Accounts. Browser keys are the default, but you can also use [Turnkey](https://www.turnkey.com/) server wallets. To use Turnkey, you'll need to create an account and set the relevant Turnkey environment variables in the `.env` file.
+Copy `.env.template` to `.env.local` and fill in the values for the flows you want to use. Leave unused values blank; placeholder values like `FILL_ME_IN` are ignored.
 
+1. `NEXT_PUBLIC_PAYMASTER_SERVICE_URL` is required for the sponsored spend-permission transaction flow.
+2. `NEXT_FAUCET_SERVICE_URL` is required only for the in-app Base Sepolia faucet button. If it is unset, use the Coinbase CDP Faucet link shown by the app.
+3. (optional) This demo uses Neynar to fetch live farcaster posts. To run it with live data you'll need a Neynar API key which you can get [here](https://neynar.com/). After signing up, set `NEXT_NEYNAR_API_KEY` in `.env.local`. If it is unset, the app uses bundled sample posts.
+4. (optional) This demo also supports using different signer implementations to power the Sub Accounts. Browser keys are the default, but you can also use [Turnkey](https://www.turnkey.com/) server wallets. To use Turnkey, you'll need to create an account and set the `NEXT_TURNKEY_*` environment variables in `.env.local`.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

@@ -9,6 +9,7 @@ import { getTurnkeyAccount } from "./utils/turnkey";
 import { SPEND_PERMISSION_MANAGER_ADDRESS, SPEND_PERMISSION_TOKEN } from "./utils/constants";
 import useCoinbaseSDK from "./hooks/useCoinbaseSDK";
 import useSpendPermission from "./hooks/useSpendPermission";
+import { getConfiguredEnv, missingEnvMessage } from "./utils/env";
 
 
 type CoinbaseContextType = {
@@ -242,9 +243,9 @@ export function CoinbaseProvider({ children }: { children: React.ReactNode }) {
         throw new Error('provider and spendPermissionSignature and activeSigner are required');
       }
 
-      const paymasterUrl = process.env.NEXT_PUBLIC_PAYMASTER_SERVICE_URL;
+      const paymasterUrl = getConfiguredEnv(process.env.NEXT_PUBLIC_PAYMASTER_SERVICE_URL);
       if (!paymasterUrl) {
-        throw new Error('paymasterUrl is required, please specify NEXT_PUBLIC_PAYMASTER_SERVICE_URL in your .env');
+        throw new Error(missingEnvMessage('NEXT_PUBLIC_PAYMASTER_SERVICE_URL'));
       }
 
       const batchCalls =[

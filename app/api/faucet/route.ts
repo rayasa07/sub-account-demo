@@ -1,4 +1,5 @@
 import { isAddress } from "viem";
+import { getConfiguredEnv, missingEnvMessage } from "../../utils/env";
 
 export async function POST(req: Request) {
     const { to } = await req.json();
@@ -6,11 +7,12 @@ export async function POST(req: Request) {
         return new Response('Invalid `to` address provided', { status: 400 });
     }
 
-    if (!process.env.NEXT_FAUCET_SERVICE_URL) {
-        return new Response('Faucet service URL is not set', { status: 500 });
+    const faucetServiceUrl = getConfiguredEnv(process.env.NEXT_FAUCET_SERVICE_URL);
+    if (!faucetServiceUrl) {
+        return new Response(missingEnvMessage('NEXT_FAUCET_SERVICE_URL'), { status: 500 });
     }
 
-    const response = await fetch(`https://${process.env.NEXT_FAUCET_SERVICE_URL}${to}`, {
+    const response = await fetch(`https://${faucetServiceUrl}${to}`, {
         method: 'POST',
         body: JSON.stringify({ to }),
     });
